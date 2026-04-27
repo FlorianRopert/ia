@@ -3,15 +3,16 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.linear_model import LogisticRegression
+
 df = pd.read_csv("Vitesse.csv")
 print("✅ Tous les modules sont importés avec succès !")
 
-# Mini test : graphique seaborn
-data = pd.DataFrame({
-    "vitesse": np.random.normal(80, 15, 100),
-    "danger": np.random.choice([0, 1], 100)
-})
+df.columns = df.columns.str.strip()
+df["DANGER"] = df["DANGER"].str.strip()
+df["DANGER"] = df["DANGER"].map({"TRUE": "Danger", "FALSE": "Safe"})
 
-sns.boxplot(x="danger", y="vitesse", data=data)
-plt.title("Exemple graphique : vitesse selon danger")
+sns.boxplot(x="DANGER", y="KM/H", data=df)
+plt.title("Vitesse selon le niveau de danger")
+plt.xlabel("Catégorie")
+plt.ylabel("Vitesse (km/h)")
 plt.show()
